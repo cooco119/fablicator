@@ -19,7 +19,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("tasks")
     ap.add_argument("outputs")
-    ap.add_argument("--split", choices=["train", "heldout", "all"], default="all")
+    ap.add_argument("--split", default="all", help="train | heldout | kocheck | all (any split value, or 'all')")
     ap.add_argument("--out")
     args = ap.parse_args()
 

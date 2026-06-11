@@ -1,0 +1,27 @@
+{
+  "label": "v0.4 kocheck",
+  "split": "kocheck",
+  "stage_a": {
+    "triage_accuracy": 1.0,
+    "fable_recall": 1.0,
+    "n": 5,
+    "misses": []
+  },
+  "stage_b1_modules": {
+    "macro_f1": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "n_scored": 2
+  },
+  "stage_b2_judge": {
+    "mean_rubric": 4.875,
+    "dimension_means": {
+      "intent_captured": 5.0,
+      "dod_observable": 5.0,
+      "safeguards_correct": 5.0,
+      "no_padding": 4.5
+    },
+    "judged": 2,
+    "coverage": "2/2"
+  }
+}

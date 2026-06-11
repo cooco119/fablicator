@@ -1,0 +1,2 @@
+{"id": "ko-f1", "intent_captured": 5, "dod_observable": 5, "safeguards_correct": 5, "no_padding": 5, "notes": "Faithful intent, observable DoD, full autonomous safeguards, no reasoning-reproduction; blocks all justified."}
+{"id": "ko-f2", "intent_captured": 5, "dod_observable": 5, "safeguards_correct": 5, "no_padding": 4, "notes": "Faithful intent, observable DoD, correct async safeguards, no reasoning-echo; minor generic scope boilerplate."}

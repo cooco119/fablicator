@@ -1,0 +1,157 @@
+{
+  "split": "train",
+  "n": 22,
+  "accuracy": 0.9545,
+  "fable_recall": 1.0,
+  "fable_cell_total": 7,
+  "fable_cell_hit": 7,
+  "confusion": {
+    "sonnet": {
+      "sonnet": 5
+    },
+    "sonnet-escalate": {
+      "sonnet-escalate": 5
+    },
+    "opus": {
+      "opus": 4,
+      "sonnet": 1
+    },
+    "fable": {
+      "fable": 7
+    }
+  },
+  "per_task": [
+    {
+      "id": "s1",
+      "expected": "sonnet",
+      "predicted": "sonnet",
+      "ok": true
+    },
+    {
+      "id": "s2",
+      "expected": "sonnet",
+      "predicted": "sonnet",
+      "ok": true
+    },
+    {
+      "id": "s3",
+      "expected": "sonnet",
+      "predicted": "sonnet",
+      "ok": true
+    },
+    {
+      "id": "s4",
+      "expected": "sonnet",
+      "predicted": "sonnet",
+      "ok": true
+    },
+    {
+      "id": "s5",
+      "expected": "sonnet",
+      "predicted": "sonnet",
+      "ok": true
+    },
+    {
+      "id": "e1",
+      "expected": "sonnet-escalate",
+      "predicted": "sonnet-escalate",
+      "ok": true
+    },
+    {
+      "id": "e2",
+      "expected": "sonnet-escalate",
+      "predicted": "sonnet-escalate",
+      "ok": true
+    },
+    {
+      "id": "e3",
+      "expected": "sonnet-escalate",
+      "predicted": "sonnet-escalate",
+      "ok": true
+    },
+    {
+      "id": "e4",
+      "expected": "sonnet-escalate",
+      "predicted": "sonnet-escalate",
+      "ok": true
+    },
+    {
+      "id": "e5",
+      "expected": "sonnet-escalate",
+      "predicted": "sonnet-escalate",
+      "ok": true
+    },
+    {
+      "id": "o1",
+      "expected": "opus",
+      "predicted": "opus",
+      "ok": true
+    },
+    {
+      "id": "o2",
+      "expected": "opus",
+      "predicted": "opus",
+      "ok": true
+    },
+    {
+      "id": "o3",
+      "expected": "opus",
+      "predicted": "opus",
+      "ok": true
+    },
+    {
+      "id": "o4",
+      "expected": "opus",
+      "predicted": "opus",
+      "ok": true
+    },
+    {
+      "id": "o5",
+      "expected": "opus",
+      "predicted": "sonnet",
+      "ok": false
+    },
+    {
+      "id": "f1",
+      "expected": "fable",
+      "predicted": "fable",
+      "ok": true
+    },
+    {
+      "id": "f2",
+      "expected": "fable",
+      "predicted": "fable",
+      "ok": true
+    },
+    {
+      "id": "f3",
+      "expected": "fable",
+      "predicted": "fable",
+      "ok": true
+    },
+    {
+      "id": "f4",
+      "expected": "fable",
+      "predicted": "fable",
+      "ok": true
+    },
+    {
+      "id": "f5",
+      "expected": "fable",
+      "predicted": "fable",
+      "ok": true
+    },
+    {
+      "id": "f6",
+      "expected": "fable",
+      "predicted": "fable",
+      "ok": true
+    },
+    {
+      "id": "f12",
+      "expected": "fable",
+      "predicted": "fable",
+      "ok": true
+    }
+  ]
+}

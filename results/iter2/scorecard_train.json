@@ -1,0 +1,29 @@
+{
+  "label": "v0.4 train",
+  "split": "train",
+  "stage_a": {
+    "triage_accuracy": 0.9545,
+    "fable_recall": 1.0,
+    "n": 22,
+    "misses": [
+      "o5"
+    ]
+  },
+  "stage_b1_modules": {
+    "macro_f1": 0.9905,
+    "macro_precision": 1.0,
+    "macro_recall": 0.9821,
+    "n_scored": 7
+  },
+  "stage_b2_judge": {
+    "mean_rubric": 4.857,
+    "dimension_means": {
+      "intent_captured": 5.0,
+      "dod_observable": 5.0,
+      "safeguards_correct": 5.0,
+      "no_padding": 4.429
+    },
+    "judged": 7,
+    "coverage": "7/7"
+  }
+}

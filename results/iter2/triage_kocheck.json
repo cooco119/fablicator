@@ -1,0 +1,54 @@
+{
+  "split": "kocheck",
+  "n": 5,
+  "accuracy": 1.0,
+  "fable_recall": 1.0,
+  "fable_cell_total": 2,
+  "fable_cell_hit": 2,
+  "confusion": {
+    "sonnet": {
+      "sonnet": 1
+    },
+    "sonnet-escalate": {
+      "sonnet-escalate": 1
+    },
+    "opus": {
+      "opus": 1
+    },
+    "fable": {
+      "fable": 2
+    }
+  },
+  "per_task": [
+    {
+      "id": "ko-s1",
+      "expected": "sonnet",
+      "predicted": "sonnet",
+      "ok": true
+    },
+    {
+      "id": "ko-e1",
+      "expected": "sonnet-escalate",
+      "predicted": "sonnet-escalate",
+      "ok": true
+    },
+    {
+      "id": "ko-o1",
+      "expected": "opus",
+      "predicted": "opus",
+      "ok": true
+    },
+    {
+      "id": "ko-f1",
+      "expected": "fable",
+      "predicted": "fable",
+      "ok": true
+    },
+    {
+      "id": "ko-f2",
+      "expected": "fable",
+      "predicted": "fable",
+      "ok": true
+    }
+  ]
+}

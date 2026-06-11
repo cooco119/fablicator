@@ -1,0 +1,57 @@
+{
+  "split": "kocheck",
+  "n_scored": 2,
+  "n_skipped_misroute": 0,
+  "skipped_misroute": [],
+  "macro_precision": 1.0,
+  "macro_recall": 1.0,
+  "macro_f1": 1.0,
+  "per_task": [
+    {
+      "id": "ko-f1",
+      "expected": [
+        "Anti-overplan",
+        "Autonomous reminder",
+        "Checkpoints",
+        "Communication",
+        "Delegation",
+        "Memory",
+        "Progress grounding",
+        "Verification"
+      ],
+      "fired": [
+        "Anti-overplan",
+        "Autonomous reminder",
+        "Checkpoints",
+        "Communication",
+        "Delegation",
+        "Memory",
+        "Progress grounding",
+        "Verification"
+      ],
+      "missing": [],
+      "extra": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "id": "ko-f2",
+      "expected": [
+        "Anti-overplan",
+        "Delegation",
+        "Verification"
+      ],
+      "fired": [
+        "Anti-overplan",
+        "Delegation",
+        "Verification"
+      ],
+      "missing": [],
+      "extra": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  ]
+}

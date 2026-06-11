@@ -36,8 +36,12 @@ CLI alias: invoke as `fab` (e.g. `fab "<task description>"`); the skill name sta
 4. **If the Fable cell:** classify the task (horizon / supervision / kind / risk / spec), set an
    effort level, and assemble the prompt from the ALWAYS blocks plus only the CONDITIONAL blocks
    whose triggers fired. Keep it lean — a clean 6-block prompt beats a bloated 12-block one.
-5. **Output format:** lead with a one-line verdict (`TRIAGE: long × dynamic → Fable 5 ✓` + tags +
-   effort), then the finished prompt in a fenced code block. Nothing else.
+5. **Output format (user-facing, language-matched):** reply in the task's own language (Korean task
+   → Korean, English → English). Present exactly three friendly parts — **Recommended model** (the
+   routed model), **Why** (one or two plain sentences, no jargon), and, *only for the Fable cell*, a
+   labeled **Prompt** in a fenced code block. For non-Fable cells, skip the prompt and offer to write
+   one tuned for the recommended model. Model names stay canonical (Fable 5 / Sonnet 4.6 / Opus 4.8);
+   the assembled prompt's block headers stay English while its contents follow the task's language.
 
 ## What the generated prompt guarantees (for Fable-cell tasks)
 

@@ -1,5 +1,5 @@
 {
-  "label": "iter1 train",
+  "label": "v0.4 train",
   "split": "train",
   "stage_a": {
     "triage_accuracy": 0.9545,
@@ -16,12 +16,12 @@
     "n_scored": 7
   },
   "stage_b2_judge": {
-    "mean_rubric": 4.893,
+    "mean_rubric": 4.857,
     "dimension_means": {
       "intent_captured": 5.0,
       "dod_observable": 5.0,
       "safeguards_correct": 5.0,
-      "no_padding": 4.571
+      "no_padding": 4.429
     },
     "judged": 7,
     "coverage": "7/7"

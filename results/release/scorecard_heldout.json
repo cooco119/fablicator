@@ -1,5 +1,5 @@
 {
-  "label": "iter1 heldout",
+  "label": "v0.4 heldout",
   "split": "heldout",
   "stage_a": {
     "triage_accuracy": 0.8571,
@@ -17,12 +17,12 @@
     "n_scored": 5
   },
   "stage_b2_judge": {
-    "mean_rubric": 4.9,
+    "mean_rubric": 4.8,
     "dimension_means": {
       "intent_captured": 5.0,
       "dod_observable": 5.0,
       "safeguards_correct": 5.0,
-      "no_padding": 4.6
+      "no_padding": 4.2
     },
     "judged": 5,
     "coverage": "5/5"
