@@ -169,6 +169,25 @@ See `scripts/README.md` for the full metric definitions and the train / `kocheck
 Built with `skill-creator`. Re-package with its `package_skill.py`, pointing the output dir outside
 the skill folder, to produce a distributable `fablicator.skill`.
 
+## References
+
+The generator's triage rules and prompt modules are distilled from Anthropic's official guidance —
+the conditional blocks (anti-overplan, scope boundaries, progress-grounding, checkpoints,
+delegation, memory, outcome-led communication) and the risk handling (cyber/bio + reasoning-
+extraction refusals → fallback to Opus 4.8; no "reproduce your reasoning" instruction) come straight
+from these pages:
+
+- [Prompting Claude Fable 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5)
+  — the primary source: effort, instruction-following, long runs, progress grounding, delegation,
+  memory, send-to-user, and the scaffolding/refusal notes.
+- [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+  — techniques that apply across all current Claude models.
+- [Introducing Claude Fable 5 and Claude Mythos 5](https://platform.claude.com/docs/en/about-claude/models/introducing-claude-fable-5-and-claude-mythos-5)
+  — capabilities, API changes, and the `refusal` stop reason.
+- [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback)
+  — server-/client-side fallback to Opus 4.8 (the risk short-circuit's downstream).
+- [Effort](https://platform.claude.com/docs/en/build-with-claude/effort) — the intelligence/latency/cost control the generator recommends per task.
+
 ## License
 
 [MIT](LICENSE) © cooco119
