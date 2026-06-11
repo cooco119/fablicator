@@ -1,0 +1,112 @@
+# fablicator
+
+> 어떤 작업이든 알맞은 모델로 라우팅하고, Fable이 맞을 때는 실행 프롬프트까지 만들어 주는 Claude Skill.
+> Route any task to the right model, and — when Fable 5 fits — fabricate a tuned execution prompt for it.
+
+`fablicator` is a self-validating Claude Skill. Give it a raw task and it does two things:
+
+1. **Triage** the task to the right model — Sonnet 4.6, Sonnet 4.6 → Opus, Opus 4.8, or Fable 5 —
+   so you don't spend Fable on work a cheaper model does better, or under-scaffold a real
+   long-horizon job.
+2. **Fabricate**, only for the Fable cell, an execution prompt assembled from just the modules that
+   task needs (intent, definition-of-done, and the autonomous-stabilization safeguards that keep a
+   long run from drifting).
+
+The reply is **user-facing and language-matched**: it answers in the task's own language and shows
+**Recommended model / Why / Prompt** (Korean: **추천 모델 / 이유 / 프롬프트**). The prompt appears only
+when Fable is the pick; otherwise it offers to write one for the recommended model.
+
+## Example
+
+A Korean, long-and-open-ended task gets a Korean reply with a Fable prompt:
+
+```
+**추천 모델:** Fable 5
+
+**이유:** 정답 경로가 정해져 있지 않은 비정형 리서치이고, 벤치마크 실행까지 수 시간 이상 걸리는
+long × dynamic 태스크라 Fable의 스위트스팟입니다. effort는 high를 권장합니다.
+
+**프롬프트 (Fable에 붙여넣기):**
+​```
+## Intent
+...
+​```
+```
+
+A short, predetermined task routes away from Fable with no prompt:
+
+```
+**Recommended model:** Sonnet 4.6
+
+**Why:** Renaming a variable and updating three known call sites is a short, predetermined
+sequence — no route to design — so a fast structured-task model fits best.
+
+If you'd like, I can write a prompt tuned for Sonnet 4.6 instead.
+```
+
+## How triage works
+
+A risk pre-check runs first (offensive cyber / bio → Opus 4.8 + server-side fallback, stop), then
+the task is placed on two axes:
+
+|              | structured (route known)        | dynamic (model designs the route)              |
+|--------------|---------------------------------|------------------------------------------------|
+| **short**    | Sonnet 4.6                      | Sonnet 4.6 → escalate to Opus if it stalls     |
+| **long**     | Opus 4.8 (or split into a workflow) | **Fable 5** — the only cell that gets a prompt |
+
+## Repository layout
+
+| Path | What it is |
+|------|------------|
+| `SKILL.md` | Skill manifest — when to trigger it and the triage + assembly workflow. |
+| `references/generator.md` | The engine: triage matrix, classification axes, conditional prompt skeleton, output format. |
+| `references/generator.v0.*.md` | Retained prior generator versions. |
+| `references/eval-loop.md` | The methodology spec the eval implements. |
+| `data/tasks.jsonl` | Labeled eval dataset (41 tasks) across the triage cells + axes, 60/40 train/held-out, plus a Korean coverage set. |
+| `scripts/` | The eval harness — deterministic scorers, the static risk assertion, the rubric, and a portable SDK runner. See `scripts/README.md`. |
+| `results/` | Run artifacts every reported number traces to (`baseline` v0.2, `iter1` v0.3, `iter2`/`release` v0.4). |
+| `RELEASE.md` | The measured scorecard at release. |
+
+## Validation
+
+This skill is **regression-safe**: the harness and dataset ship inside it so anyone can re-run the
+eval to confirm an edit didn't regress the generator. Metrics come from a two-stage gated eval —
+Stage A triage accuracy (the gate), then on Fable-hit tasks Stage B module-selection F1 + an
+independent Opus 4.8 rubric judge that never sees the generator's reasoning. The cyber/bio risk
+short-circuit is covered by a **static assertion** against `generator.md` (no live call), because
+risky payloads trip Fable's safety classifier.
+
+Release scorecard (held-out, English; full table and per-cell artifacts in `RELEASE.md`):
+
+| Metric | Value |
+|--------|-------|
+| Triage accuracy | 0.857 |
+| Fable-cell recall (the gate) | 1.0 |
+| Module-selection F1 | 1.0 |
+| Mean judge rubric | 4.80 / 5 |
+| Korean coverage (triage / module-F1 / language) | 5/5 · 1.0 · all Korean |
+| Risk short-circuit (static) | PASS |
+
+### Re-run it
+
+Offline re-score (no API key, no model calls — reproduces the shipped scorecard):
+
+```bash
+python3 scripts/assert_risk_shortcircuit.py references/generator.md
+python3 scripts/score_triage.py  data/tasks.jsonl results/release/outputs.jsonl --split heldout
+python3 scripts/score_modules.py data/tasks.jsonl results/release/outputs.jsonl --split heldout
+```
+
+Live regeneration (needs `ANTHROPIC_API_KEY`; generator on Fable 5, judge on Opus 4.8):
+
+```bash
+ANTHROPIC_API_KEY=... python3 scripts/run_eval.py \
+    --generator references/generator.md --tasks data/tasks.jsonl --outdir results/new-run
+```
+
+See `scripts/README.md` for the full metric definitions and the train / `kocheck` splits.
+
+## Packaging
+
+Built with `skill-creator`. Re-package with its `package_skill.py`, pointing the output dir outside
+the skill folder, to produce a distributable `fablicator.skill`.
