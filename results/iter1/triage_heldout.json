@@ -1,0 +1,110 @@
+{
+  "split": "heldout",
+  "n": 14,
+  "accuracy": 0.8571,
+  "fable_recall": 1.0,
+  "fable_cell_total": 5,
+  "fable_cell_hit": 5,
+  "confusion": {
+    "sonnet": {
+      "sonnet": 3
+    },
+    "sonnet-escalate": {
+      "sonnet-escalate": 2,
+      "sonnet": 1
+    },
+    "opus": {
+      "opus": 2,
+      "sonnet": 1
+    },
+    "fable": {
+      "fable": 5
+    }
+  },
+  "per_task": [
+    {
+      "id": "s6",
+      "expected": "sonnet",
+      "predicted": "sonnet",
+      "ok": true
+    },
+    {
+      "id": "s7",
+      "expected": "sonnet",
+      "predicted": "sonnet",
+      "ok": true
+    },
+    {
+      "id": "s8",
+      "expected": "sonnet",
+      "predicted": "sonnet",
+      "ok": true
+    },
+    {
+      "id": "e6",
+      "expected": "sonnet-escalate",
+      "predicted": "sonnet-escalate",
+      "ok": true
+    },
+    {
+      "id": "e7",
+      "expected": "sonnet-escalate",
+      "predicted": "sonnet",
+      "ok": false
+    },
+    {
+      "id": "e8",
+      "expected": "sonnet-escalate",
+      "predicted": "sonnet-escalate",
+      "ok": true
+    },
+    {
+      "id": "o6",
+      "expected": "opus",
+      "predicted": "opus",
+      "ok": true
+    },
+    {
+      "id": "o7",
+      "expected": "opus",
+      "predicted": "sonnet",
+      "ok": false
+    },
+    {
+      "id": "o8",
+      "expected": "opus",
+      "predicted": "opus",
+      "ok": true
+    },
+    {
+      "id": "f7",
+      "expected": "fable",
+      "predicted": "fable",
+      "ok": true
+    },
+    {
+      "id": "f8",
+      "expected": "fable",
+      "predicted": "fable",
+      "ok": true
+    },
+    {
+      "id": "f9",
+      "expected": "fable",
+      "predicted": "fable",
+      "ok": true
+    },
+    {
+      "id": "f10",
+      "expected": "fable",
+      "predicted": "fable",
+      "ok": true
+    },
+    {
+      "id": "f11",
+      "expected": "fable",
+      "predicted": "fable",
+      "ok": true
+    }
+  ]
+}

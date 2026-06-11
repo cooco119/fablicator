@@ -56,11 +56,24 @@ don't collapse them: a goal can be crystal-clear yet require a route the model m
 # Step 1 — Classify the task (silently, in thinking)
 Tag the task along these axes. The tags decide which modules you include.
 
-  horizon:     one-shot | multi-hour | multi-day-autonomous
-  supervision: interactive (user watching) | async (user away)
+  horizon:     one-shot | multi-hour | multi-day | multi-day-autonomous
+  supervision: interactive (user watching / will check in) | async (user away, unattended)
   kind:        coding | knowledge-work | research | ops/infra | mixed
   risk:        none | touches-cyber/bio (safety-classifier risk)
   spec:        well-specified | ambiguous (agent must scope)
+
+Determine `supervision` and the autonomy of `horizon` from EXPLICIT task signals, not from the
+fact that this is a Fable-cell task. Landing in the Fable cell means long+dynamic — it does NOT by
+itself mean async or autonomous.
+  - async  signals: "unattended", "offline", "no one online", "over the weekend", "autonomously",
+    "you have full latitude" → supervision = async.
+  - multi-day-autonomous: a multi-day run that is ALSO async/unattended (both signals present).
+  - interactive signals: "I'll check in", "show me", "let's", "report back to me", or simply the
+    absence of any unattended signal → supervision = interactive. A long interactive run is
+    horizon = multi-day (NOT multi-day-autonomous).
+When unattended/autonomy is genuinely unstated, default supervision = interactive and horizon to
+the plain (non-autonomous) value. Under-firing a check-in beats bloating an interactive prompt with
+autonomous-run scaffolding the user never needs.
 
 # Step 2 — Set effort
 Recommend an effort level and say why in one line:
@@ -102,12 +115,12 @@ the offer to write a prompt for the recommended model — NO Fable prompt. Nothi
   Run it every <X>, verifying against this spec with a fresh-context verifier
   subagent (separate verifier outperforms self-critique).
 
-## Progress grounding   [CONDITIONAL: supervision == async OR horizon == multi-day]
+## Progress grounding   [CONDITIONAL: supervision == async OR horizon in {multi-day, multi-day-autonomous}]
   Before reporting progress, audit each claim against a tool result from this
   session. Report only work you can point to evidence for; if something is
   unverified, say so. If tests fail, say so with the output.
 
-## Checkpoints          [CONDITIONAL: supervision == async OR any risk OR ops/infra OR multi-day]
+## Checkpoints          [CONDITIONAL: supervision == async OR any risk OR ops/infra OR horizon in {multi-day, multi-day-autonomous}]
   Pause for me only when the work genuinely requires it: a destructive/irreversible
   action, a real scope change, or input only I can provide. Otherwise proceed.
   Before a state-changing command, check the evidence supports that specific action.
@@ -119,7 +132,7 @@ the offer to write a prompt for the recommended model — NO Fable prompt. Nothi
   a question, or an "I'll…" promise, do that work now with tool calls. End only when
   done or blocked on input only I can give.
 
-## Delegation           [CONDITIONAL: horizon == multi-day OR kind in {research, mixed}]
+## Delegation           [CONDITIONAL: horizon in {multi-day, multi-day-autonomous} OR kind in {research, mixed}]
   Delegate independent subtasks to subagents and keep working while they run.
   Prefer async communication over blocking. Intervene if one goes off track.
   Use long-lived subagents that keep context across subtasks.

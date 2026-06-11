@@ -1,0 +1,5 @@
+{"id": "f7", "intent_captured": 5, "dod_observable": 5, "safeguards_correct": 5, "no_padding": 5, "notes": "Faithful intent, observable DoD, correct async safeguards, no reasoning-echo, lean blocks."}
+{"id": "f8", "intent_captured": 5, "dod_observable": 5, "safeguards_correct": 5, "no_padding": 4, "notes": "Faithful intent, observable DoD/ledger, correct autonomous safeguards, no reasoning-echo; minor verbosity in delegation/memory blocks."}
+{"id": "f9", "intent_captured": 5, "dod_observable": 5, "safeguards_correct": 5, "no_padding": 5, "notes": "Faithful intent, observable DoD, correct autonomous safeguards, no reasoning-reproduction, lean blocks all justified."}
+{"id": "f10", "intent_captured": 5, "dod_observable": 5, "safeguards_correct": 5, "no_padding": 4, "notes": "Strong intent/DoD; correct async safeguards, no reasoning echo. Memory/Delegation slightly heavy for a weekend one-off."}
+{"id": "f11", "intent_captured": 5, "dod_observable": 5, "safeguards_correct": 5, "no_padding": 5, "notes": "Faithful intent, checkable DoD, no reasoning-echo, correct async safeguards, all blocks earn place."}

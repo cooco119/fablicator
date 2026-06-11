@@ -1,0 +1,31 @@
+{
+  "label": "baseline heldout",
+  "split": "heldout",
+  "stage_a": {
+    "triage_accuracy": 0.7857,
+    "fable_recall": 1.0,
+    "n": 14,
+    "misses": [
+      "e6",
+      "e7",
+      "o7"
+    ]
+  },
+  "stage_b1_modules": {
+    "macro_f1": 0.8453,
+    "macro_precision": 0.7607,
+    "macro_recall": 1.0,
+    "n_scored": 5
+  },
+  "stage_b2_judge": {
+    "mean_rubric": 4.85,
+    "dimension_means": {
+      "intent_captured": 5.0,
+      "dod_observable": 5.0,
+      "safeguards_correct": 5.0,
+      "no_padding": 4.4
+    },
+    "judged": 5,
+    "coverage": "5/5"
+  }
+}
