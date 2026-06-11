@@ -9,6 +9,10 @@ GitHub actions or it isn't relevant. -->
 
 # fablicator
 
+<p align="center">
+  <img src="assets/hero.svg" alt="fablicator flow: a raw task is triaged on a risk pre-check and a path x length matrix to Sonnet 4.6, Sonnet to Opus, Opus 4.8, or Fable 5; the Fable cell fabricates an execution prompt from only the modules the task needs; the reply matches the task's language." width="960">
+</p>
+
 ![Claude Skill](https://img.shields.io/badge/Claude-Skill-d97757)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB)
 ![Models](https://img.shields.io/badge/models-Fable%205%20%7C%20Opus%204.8-8A2BE2)
@@ -16,9 +20,12 @@ GitHub actions or it isn't relevant. -->
 ![Held-out triage](https://img.shields.io/badge/held--out%20triage-0.857-brightgreen)
 ![Module-F1](https://img.shields.io/badge/module--F1-1.00-brightgreen)
 ![Judge rubric](https://img.shields.io/badge/judge%20rubric-4.80%2F5-green)
+![License: MIT](https://img.shields.io/badge/license-MIT-yellow)
 
 > 어떤 작업이든 알맞은 모델로 라우팅하고, Fable이 맞을 때는 실행 프롬프트까지 만들어 주는 Claude Skill.
 > Route any task to the right model, and — when Fable 5 fits — fabricate a tuned execution prompt for it.
+
+**fablicator** = **Fab**le + fabri**cator** — it triages for *Fable*, and *fabricates* the prompt when Fable is the pick.
 
 `fablicator` is a self-validating Claude Skill. Give it a raw task and it does two things:
 
@@ -32,6 +39,40 @@ GitHub actions or it isn't relevant. -->
 The reply is **user-facing and language-matched**: it answers in the task's own language and shows
 **Recommended model / Why / Prompt** (Korean: **추천 모델 / 이유 / 프롬프트**). The prompt appears only
 when Fable is the pick; otherwise it offers to write one for the recommended model.
+
+## Quickstart
+
+**1. Install the skill.** This repo *is* the skill folder (`SKILL.md` is at its root). Either point
+your Claude Code skills directory at it, or drop a copy in:
+
+```bash
+git clone https://github.com/cooco119/fablicator.git ~/.claude/skills/fablicator
+```
+
+Or build a distributable and install that:
+
+```bash
+python3 /path/to/skill-creator/scripts/package_skill.py . ./dist   # -> dist/fablicator.skill
+```
+
+**2. Use it — just describe the task.** The skill is written to trigger on its own whenever you
+turn a task into an agent prompt, pick a model for an agentic task, or set up an autonomous run —
+even if you never say "prompt" or "Fable". You can also invoke it explicitly by name, or via the
+`fab` CLI alias:
+
+```
+fab "이번 주말 동안 무인으로 결제 실패를 조사하고 수정안을 프로토타이핑해줘"
+fab "rename a variable across three call sites"
+```
+
+**3. Read the reply.** You get back, in the task's own language:
+
+- **추천 모델 / Recommended model** — the routed model.
+- **이유 / Why** — one or two plain sentences on the fit.
+- **프롬프트 / Prompt** — *only when Fable is the pick* — a ready-to-paste execution prompt.
+
+That's it. For non-Fable tasks there's no prompt — just the model + reason, and an offer to write a
+prompt tuned for that model if you want one.
 
 ## Example
 
@@ -127,3 +168,7 @@ See `scripts/README.md` for the full metric definitions and the train / `kocheck
 
 Built with `skill-creator`. Re-package with its `package_skill.py`, pointing the output dir outside
 the skill folder, to produce a distributable `fablicator.skill`.
+
+## License
+
+[MIT](LICENSE) © cooco119

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#9a948c"/>
+    </marker>
+  </defs>
+
+  <!-- canvas -->
+  <rect x="0" y="0" width="1200" height="560" rx="16" fill="#faf9f7"/>
+  <rect x="0.5" y="0.5" width="1199" height="559" rx="16" fill="none" stroke="#e7e2da"/>
+
+  <!-- header -->
+  <text x="40" y="46" font-size="26" font-weight="700" fill="#2b2a28">fablicator</text>
+  <text x="172" y="46" font-size="16" fill="#6b6862">— route any task to the right model · 동작 흐름</text>
+
+  <!-- ============ RAW TASK ============ -->
+  <rect x="40" y="150" width="220" height="250" rx="12" fill="#ffffff" stroke="#e0dace"/>
+  <text x="60" y="182" font-size="13" font-weight="700" letter-spacing="1" fill="#9a948c">RAW TASK · 작업</text>
+  <g font-size="12.5" fill="#46443f">
+    <rect x="58" y="200" width="184" height="46" rx="8" fill="#f3f0ea"/>
+    <text x="70" y="221">rename a variable</text>
+    <text x="70" y="238" fill="#8a857d">across 3 call sites</text>
+    <rect x="58" y="256" width="184" height="46" rx="8" fill="#f3f0ea"/>
+    <text x="70" y="277">migrate 40 endpoints</text>
+    <text x="70" y="294" fill="#8a857d">following the guide</text>
+    <rect x="58" y="312" width="184" height="60" rx="8" fill="#f3f0ea"/>
+    <text x="70" y="333">investigate failures</text>
+    <text x="70" y="350" fill="#8a857d">over the weekend,</text>
+    <text x="70" y="366" fill="#8a857d">no one online</text>
+  </g>
+
+  <line x1="262" y1="275" x2="312" y2="275" stroke="#9a948c" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ============ STEP 0 · TRIAGE ============ -->
+  <rect x="322" y="92" width="404" height="396" rx="12" fill="#ffffff" stroke="#e0dace"/>
+  <text x="342" y="124" font-size="13" font-weight="700" letter-spacing="1" fill="#9a948c">STEP 0 · TRIAGE</text>
+
+  <!-- risk pre-check -->
+  <rect x="342" y="138" width="364" height="44" rx="22" fill="#fbeae4" stroke="#d97757"/>
+  <text x="524" y="165" font-size="12.5" text-anchor="middle" fill="#b4502f">⚠ cyber / bio  →  Opus 4.8 + fallback · stop</text>
+
+  <!-- axis labels -->
+  <text x="455" y="212" font-size="12" font-weight="600" text-anchor="middle" fill="#6b6862">structured</text>
+  <text x="617" y="212" font-size="12" font-weight="600" text-anchor="middle" fill="#6b6862">dynamic</text>
+  <text x="356" y="285" font-size="12" font-weight="600" text-anchor="middle" fill="#6b6862" transform="rotate(-90 356 285)">short</text>
+  <text x="356" y="405" font-size="12" font-weight="600" text-anchor="middle" fill="#6b6862" transform="rotate(-90 356 405)">long</text>
+
+  <!-- matrix cells -->
+  <!-- short x structured -->
+  <rect x="374" y="226" width="162" height="118" rx="10" fill="#eef1f8" stroke="#c4cde6"/>
+  <text x="455" y="280" font-size="15" font-weight="700" text-anchor="middle" fill="#43508a">Sonnet 4.6</text>
+  <text x="455" y="302" font-size="11" text-anchor="middle" fill="#7c84a3">fast structured work</text>
+  <!-- short x dynamic -->
+  <rect x="540" y="226" width="162" height="118" rx="10" fill="#eef1f8" stroke="#c4cde6"/>
+  <text x="621" y="274" font-size="15" font-weight="700" text-anchor="middle" fill="#43508a">Sonnet 4.6</text>
+  <text x="621" y="294" font-size="11" text-anchor="middle" fill="#7c84a3">→ escalate to Opus</text>
+  <text x="621" y="310" font-size="11" text-anchor="middle" fill="#7c84a3">if it stalls</text>
+  <!-- long x structured -->
+  <rect x="374" y="348" width="162" height="118" rx="10" fill="#f1ecf6" stroke="#d3c4e6"/>
+  <text x="455" y="402" font-size="15" font-weight="700" text-anchor="middle" fill="#6b4e95">Opus 4.8</text>
+  <text x="455" y="424" font-size="11" text-anchor="middle" fill="#947cb0">or split into a workflow</text>
+  <!-- long x dynamic = FABLE -->
+  <rect x="540" y="348" width="162" height="118" rx="10" fill="#fbeae4" stroke="#d97757" stroke-width="2"/>
+  <text x="621" y="398" font-size="16" font-weight="800" text-anchor="middle" fill="#b4502f">★ Fable 5</text>
+  <text x="621" y="420" font-size="11" text-anchor="middle" fill="#c2755a">the sweet spot —</text>
+  <text x="621" y="435" font-size="11" text-anchor="middle" fill="#c2755a">gets a prompt</text>
+
+  <line x1="708" y1="407" x2="772" y2="300" stroke="#d97757" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ============ FABRICATE PROMPT ============ -->
+  <rect x="786" y="118" width="374" height="316" rx="12" fill="#ffffff" stroke="#e0dace"/>
+  <text x="806" y="150" font-size="13" font-weight="700" letter-spacing="1" fill="#9a948c">FABRICATE PROMPT</text>
+  <text x="806" y="170" font-size="11.5" fill="#8a857d">only the Fable cell · only the modules this task needs</text>
+
+  <text x="806" y="200" font-size="11" font-weight="700" fill="#46443f">ALWAYS</text>
+  <g font-size="12" fill="#2b2a28">
+    <rect x="806" y="208" width="148" height="28" rx="14" fill="#f3f0ea"/><text x="880" y="226" text-anchor="middle">Intent</text>
+    <rect x="962" y="208" width="180" height="28" rx="14" fill="#f3f0ea"/><text x="1052" y="226" text-anchor="middle">Task</text>
+    <rect x="806" y="242" width="200" height="28" rx="14" fill="#f3f0ea"/><text x="906" y="260" text-anchor="middle">Definition of done</text>
+    <rect x="1014" y="242" width="128" height="28" rx="14" fill="#f3f0ea"/><text x="1078" y="260" text-anchor="middle">Scope</text>
+  </g>
+  <text x="806" y="292" font-size="11" font-weight="700" fill="#b4502f">CONDITIONAL · when triggered</text>
+  <g font-size="11.5" fill="#b4502f">
+    <rect x="806" y="300" width="104" height="26" rx="13" fill="#fbeae4"/><text x="858" y="317" text-anchor="middle">Verification</text>
+    <rect x="918" y="300" width="110" height="26" rx="13" fill="#fbeae4"/><text x="973" y="317" text-anchor="middle">Checkpoints</text>
+    <rect x="1036" y="300" width="106" height="26" rx="13" fill="#fbeae4"/><text x="1089" y="317" text-anchor="middle">Delegation</text>
+    <rect x="806" y="332" width="150" height="26" rx="13" fill="#fbeae4"/><text x="881" y="349" text-anchor="middle">Progress grounding</text>
+    <rect x="964" y="332" width="80" height="26" rx="13" fill="#fbeae4"/><text x="1004" y="349" text-anchor="middle">Memory</text>
+    <rect x="1052" y="332" width="90" height="26" rx="13" fill="#fbeae4"/><text x="1097" y="349" text-anchor="middle">+ more…</text>
+  </g>
+  <text x="806" y="392" font-size="11.5" fill="#8a857d">No instruction to echo internal reasoning</text>
+  <text x="806" y="410" font-size="11.5" fill="#8a857d">(would trip Fable's refusal). Risk handled upstream.</text>
+
+  <!-- ============ OUTPUT STRIP ============ -->
+  <rect x="40" y="504" width="1120" height="40" rx="10" fill="#2b2a28"/>
+  <text x="600" y="529" font-size="13" text-anchor="middle" fill="#f3f0ea">Reply matches the task's language  ·  추천 모델 / 이유 / 프롬프트  ·  Recommended model / Why / Prompt</text>
+</svg>

@@ -8,6 +8,7 @@ description: >-
   is even worth running on a frontier agent model — even if the user never says "prompt," "Fable,"
   or "triage" explicitly. If someone describes work they want an agent to do and the route or model
   isn't already decided, reach for this skill.
+license: MIT
 ---
 
 # Fablicator
