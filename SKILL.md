@@ -51,17 +51,6 @@ fresh-context verification, memory hygiene, and outcome-led communication. It ne
 agent to reproduce its internal reasoning (that trips Fable's refusal), and risk is handled upstream
 at triage rather than in the prompt body.
 
-## Self-validation (regression safety)
-
-`references/eval-loop.md` is the recipe for measuring and improving the generator: a fan-out across a
-task taxonomy, scored by a two-stage gated metric — **Stage A** triage accuracy (the gate) and
-**Stage B** generated-prompt quality (module-selection F1 + an independent LLM-judge rubric), scored
-only on Fable-hit tasks. Run it with the `skill-creator` machinery (train/held-out split, best
-selected by held-out score) to confirm an edit improved the generator without regressing it. Every
-reported number must trace to a real run artifact — never ship estimated scores.
-
-See `RELEASE.md` for the current measured scorecard.
-
 ## Notes
 
 - `path` (is the route predetermined?) is distinct from `spec` (is the goal clear?). A goal can be
