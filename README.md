@@ -42,8 +42,8 @@ when Fable is the pick; otherwise it offers to write one for the recommended mod
 
 ## Quickstart
 
-**1. Install the skill.** This repo *is* the skill folder (`SKILL.md` is at its root). Either point
-your Claude Code skills directory at it, or drop a copy in:
+**Install.** This repo *is* the skill folder (`SKILL.md` is at its root). Point your Claude Code
+skills directory at it, or drop a copy in:
 
 ```bash
 git clone https://github.com/cooco119/fablicator.git ~/.claude/skills/fablicator
@@ -55,24 +55,47 @@ Or build a distributable and install that:
 python3 /path/to/skill-creator/scripts/package_skill.py . ./dist   # -> dist/fablicator.skill
 ```
 
-**2. Use it — just describe the task.** The skill is written to trigger on its own whenever you
-turn a task into an agent prompt, pick a model for an agentic task, or set up an autonomous run —
-even if you never say "prompt" or "Fable". You can also invoke it explicitly by name, or via the
-`fab` CLI alias:
+## Use it
+
+### 1. Inside Claude Code
+
+Just describe the task in your session — the skill is written to trigger on its own whenever you
+turn a task into an agent prompt, pick a model for an agentic task, or set up an autonomous run,
+even if you never say "prompt" or "Fable". To be explicit, invoke it by name:
 
 ```
+/fablicator
+이번 주말 동안 무인으로 결제 실패를 조사하고 수정안을 프로토타이핑해줘
+```
+
+The skill reads `references/generator.md`, triages the task, and replies in your language.
+
+### 2. With the `fab` CLI
+
+`fab` is the skill's short alias for a one-shot routing call — handy for a quick check without
+opening a full session:
+
+```bash
 fab "이번 주말 동안 무인으로 결제 실패를 조사하고 수정안을 프로토타이핑해줘"
 fab "rename a variable across three call sites"
 ```
 
-**3. Read the reply.** You get back, in the task's own language:
+Set it up as a shell alias to your Claude CLI invoking this skill, e.g.:
+
+```bash
+alias fab='claude --skill fablicator'   # adjust to your Claude CLI's skill-invocation flag
+```
+
+### Read the reply
+
+Either way you get back, in the task's own language:
 
 - **추천 모델 / Recommended model** — the routed model.
 - **이유 / Why** — one or two plain sentences on the fit.
 - **프롬프트 / Prompt** — *only when Fable is the pick* — a ready-to-paste execution prompt.
 
-That's it. For non-Fable tasks there's no prompt — just the model + reason, and an offer to write a
-prompt tuned for that model if you want one.
+For non-Fable tasks there's no prompt — just the model + reason, and an offer to write one tuned for
+that model if you want it.
 
 ## Example
 
