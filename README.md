@@ -40,6 +40,13 @@ The reply is **user-facing and language-matched**: it answers in the task's own 
 **Recommended model / Why / Prompt** (Korean: **추천 모델 / 이유 / 프롬프트**). The prompt appears only
 when Fable is the pick; otherwise it offers to write one for the recommended model.
 
+> **Recommended: Claude Code v2.1.154+ with [dynamic workflows](https://code.claude.com/docs/ko/workflows) enabled.**
+> fablicator and dynamic workflows are complementary. The Fable prompts it emits are built for long,
+> delegating, autonomous runs — exactly the work dynamic workflows orchestrate across many subagents
+> — so executing them in a workflow-capable session gets the most out of them. The skill's own eval
+> also fans out across the task taxonomy as a workflow (that's how the shipped scorecard was
+> produced). Dynamic workflows are a research-preview feature on paid plans; enable them in `/config`.
+
 ## Quickstart
 
 **Install.** This repo *is* the skill folder (`SKILL.md` is at its root). Point your Claude Code
@@ -57,38 +64,23 @@ python3 /path/to/skill-creator/scripts/package_skill.py . ./dist   # -> dist/fab
 
 ## Use it
 
-### 1. Inside Claude Code
-
-Just describe the task in your session — the skill is written to trigger on its own whenever you
-turn a task into an agent prompt, pick a model for an agentic task, or set up an autonomous run,
-even if you never say "prompt" or "Fable". To be explicit, invoke it by name:
+Just describe the task in your Claude Code session — the skill is written to trigger on its own
+whenever you turn a task into an agent prompt, pick a model for an agentic task, or set up an
+autonomous run, even if you never say "prompt" or "Fable". To be explicit, invoke it by name:
 
 ```
 /fablicator
 이번 주말 동안 무인으로 결제 실패를 조사하고 수정안을 프로토타이핑해줘
 ```
 
-The skill reads `references/generator.md`, triages the task, and replies in your language.
-
-### 2. With the `fab` CLI
-
-`fab` is the skill's short alias for a one-shot routing call — handy for a quick check without
-opening a full session:
-
-```bash
-fab "이번 주말 동안 무인으로 결제 실패를 조사하고 수정안을 프로토타이핑해줘"
-fab "rename a variable across three call sites"
-```
-
-Set it up as a shell alias to your Claude CLI invoking this skill, e.g.:
-
-```bash
-alias fab='claude --skill fablicator'   # adjust to your Claude CLI's skill-invocation flag
-```
+The skill reads `references/generator.md`, triages the task, and replies in your language. When the
+pick is Fable 5 and you're about to execute the prompt, run it in a workflow-capable session
+(Claude Code v2.1.154+) so the long, delegating run can fan out across subagents — ask for a
+[dynamic workflow](https://code.claude.com/docs/ko/workflows) in your own words or with `ultracode`.
 
 ### Read the reply
 
-Either way you get back, in the task's own language:
+You get back, in the task's own language:
 
 - **추천 모델 / Recommended model** — the routed model.
 - **이유 / Why** — one or two plain sentences on the fit.
@@ -185,6 +177,12 @@ ANTHROPIC_API_KEY=... python3 scripts/run_eval.py \
     --generator references/generator.md --tasks data/tasks.jsonl --outdir results/new-run
 ```
 
+`run_eval.py` regenerates everything in one process; the shipped artifacts were instead produced by
+fanning the per-task generation (Fable) and judging (Opus) out as a **[dynamic workflow](https://code.claude.com/docs/ko/workflows)**
+in Claude Code v2.1.154+ — the natural shape for a per-task fan-out with a verifier pass. To
+reproduce it that way, run the eval from a workflow-capable session (ask in your own words or with
+`ultracode`). Either path feeds the same deterministic scorers above, so the numbers match.
+
 See `scripts/README.md` for the full metric definitions and the train / `kocheck` splits.
 
 ## Packaging
@@ -210,6 +208,9 @@ from these pages:
 - [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback)
   — server-/client-side fallback to Opus 4.8 (the risk short-circuit's downstream).
 - [Effort](https://platform.claude.com/docs/en/build-with-claude/effort) — the intelligence/latency/cost control the generator recommends per task.
+- [Dynamic workflows (Claude Code)](https://code.claude.com/docs/ko/workflows) — orchestrating many
+  subagents from a re-runnable script (v2.1.154+); how this skill's eval fans out and how to execute
+  long Fable-cell prompts at scale.
 
 ## License
 

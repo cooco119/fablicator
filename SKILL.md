@@ -18,8 +18,6 @@ Turn a raw task into either (a) a **model recommendation** that routes the task 
 failure modes: spending Fable on work a cheaper model handles better, and under-scaffolding a real
 long-horizon job so Fable stalls or hallucinates progress.
 
-CLI alias: invoke as `fab` (e.g. `fab "<task description>"`); the skill name stays `fablicator`.
-
 ## How to use
 
 1. **Read `references/generator.md`.** It contains the generator system prompt — the triage matrix,
