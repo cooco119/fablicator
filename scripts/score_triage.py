@@ -7,7 +7,6 @@ Reads raw generator outputs, parses each into a triage cell, compares to the
 labeled cell, and writes per-task results + a confusion matrix + accuracy
 (overall and Fable-cell recall). Every number here traces to the outputs file.
 """
-import argparse
 import json
 from collections import defaultdict
 
@@ -15,17 +14,8 @@ import lib
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("tasks")
-    ap.add_argument("outputs")
-    ap.add_argument("--split", default="all", help="train | heldout | kocheck | all (any split value, or 'all')")
-    ap.add_argument("--out")
-    args = ap.parse_args()
-
-    tasks = lib.load_tasks(args.tasks)
-    outputs = lib.load_outputs(args.outputs)
-    if args.split != "all":
-        tasks = [t for t in tasks if t["split"] == args.split]
+    args = lib.scorer_args(description=__doc__)
+    tasks, outputs = lib.load_and_filter(args)
 
     per_task = []
     confusion = defaultdict(lambda: defaultdict(int))
@@ -58,11 +48,7 @@ def main():
         "confusion": {k: dict(v) for k, v in confusion.items()},
         "per_task": per_task,
     }
-    text = json.dumps(result, indent=2)
-    if args.out:
-        with open(args.out, "w") as f:
-            f.write(text)
-    print(text)
+    lib.write_result(result, args.out)
     misses = [p for p in per_task if not p["ok"]]
     print(f"\nStage A [{args.split}]: {correct}/{scored} = "
           f"{result['accuracy']}  |  Fable recall {result['fable_recall']} "

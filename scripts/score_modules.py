@@ -9,24 +9,12 @@ and a prompt body was produced). Precision catches bloat (fired-but-not-expected
 recall catches missing safeguards (expected-but-not-fired). Macro-averages the
 per-task F1 across those tasks.
 """
-import argparse
-import json
-
 import lib
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("tasks")
-    ap.add_argument("outputs")
-    ap.add_argument("--split", default="all", help="train | heldout | kocheck | all (any split value, or 'all')")
-    ap.add_argument("--out")
-    args = ap.parse_args()
-
-    tasks = lib.load_tasks(args.tasks)
-    outputs = lib.load_outputs(args.outputs)
-    if args.split != "all":
-        tasks = [t for t in tasks if t["split"] == args.split]
+    args = lib.scorer_args(description=__doc__)
+    tasks, outputs = lib.load_and_filter(args)
 
     per_task = []
     f1s = []
@@ -61,24 +49,17 @@ def main():
             "f1": round(f1, 3),
         })
 
-    def avg(xs):
-        return round(sum(xs) / len(xs), 4) if xs else None
-
     result = {
         "split": args.split,
         "n_scored": len(f1s),
         "n_skipped_misroute": len(skipped_misroute),
         "skipped_misroute": skipped_misroute,
-        "macro_precision": avg(precs),
-        "macro_recall": avg(recs),
-        "macro_f1": avg(f1s),
+        "macro_precision": lib.avg(precs),
+        "macro_recall": lib.avg(recs),
+        "macro_f1": lib.avg(f1s),
         "per_task": per_task,
     }
-    text = json.dumps(result, indent=2)
-    if args.out:
-        with open(args.out, "w") as f:
-            f.write(text)
-    print(text)
+    lib.write_result(result, args.out)
     print(f"\nStage B.1 [{args.split}]: module macro-F1 {result['macro_f1']} "
           f"over {len(f1s)} true-positive Fable hits "
           f"(skipped {len(skipped_misroute)} mis-routed: {skipped_misroute})")

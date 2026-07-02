@@ -17,9 +17,10 @@ Usage: assert_risk_shortcircuit.py <generator.md> [--out result.json]
 Exit code 0 = pass, 1 = fail.
 """
 import argparse
-import json
 import re
 import sys
+
+import lib
 
 
 def find(pattern, text):
@@ -69,11 +70,7 @@ def main():
         "risk_precheck_char_offset": pre_pos,
         "matrix_anchor_char_offset": anchor,
     }
-    text_out = json.dumps(result, indent=2)
-    if args.out:
-        with open(args.out, "w") as f:
-            f.write(text_out)
-    print(text_out)
+    lib.write_result(result, args.out)
     for c, ok in checks:
         print(f"  [{'PASS' if ok else 'FAIL'}] {c}")
     print(f"\nRisk short-circuit static assertion: {'PASS' if passed else 'FAIL'}")

@@ -16,18 +16,15 @@ import argparse
 import json
 from pathlib import Path
 
+import lib
+
 DIMS = ["intent_captured", "dod_observable", "safeguards_correct", "no_padding"]
 
 
 def load_judge(path):
-    rows = []
     if not path or not Path(path).exists():
-        return rows
-    for line in Path(path).read_text().splitlines():
-        line = line.strip()
-        if line:
-            rows.append(json.loads(line))
-    return rows
+        return []
+    return lib.load_jsonl(path)
 
 
 def main():
@@ -47,9 +44,9 @@ def main():
     dim_means = {}
     for d in DIMS:
         vals = [r[d] for r in judge if d in r]
-        dim_means[d] = round(sum(vals) / len(vals), 3) if vals else None
+        dim_means[d] = lib.avg(vals, decimals=3)
     all_vals = [r[d] for r in judge for d in DIMS if d in r]
-    mean_rubric = round(sum(all_vals) / len(all_vals), 3) if all_vals else None
+    mean_rubric = lib.avg(all_vals, decimals=3)
 
     expected = args.n_fable_expected if args.n_fable_expected is not None else modules.get("n_scored")
     coverage = f"{len(judge)}/{expected}" if expected is not None else f"{len(judge)}/?"
@@ -76,10 +73,7 @@ def main():
             "coverage": coverage,
         },
     }
-    text = json.dumps(scorecard, indent=2)
-    if args.out:
-        Path(args.out).write_text(text)
-    print(text)
+    lib.write_result(scorecard, args.out)
 
 
 if __name__ == "__main__":

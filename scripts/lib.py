@@ -5,6 +5,7 @@ Single source of truth for how a generator output maps to (a) a triage cell and
 run_eval.py feed raw generator outputs through these functions, so the metric is
 identical regardless of how the outputs were produced.
 """
+import argparse
 import json
 import re
 from pathlib import Path
@@ -145,25 +146,75 @@ def detect_lang(output: str) -> str:
     return "ko" if re.search(r"[가-힣]", header) else "en"
 
 
-def load_tasks(path) -> list:
-    tasks = []
+# ---------------------------------------------------------------------------
+# JSONL / data loading
+# ---------------------------------------------------------------------------
+
+def load_jsonl(path) -> list:
+    """Read a JSONL file into a list of dicts, skipping blank lines."""
+    rows = []
     for line in Path(path).read_text().splitlines():
         line = line.strip()
         if line:
-            tasks.append(json.loads(line))
-    return tasks
+            rows.append(json.loads(line))
+    return rows
+
+
+def load_tasks(path) -> list:
+    return load_jsonl(path)
 
 
 def load_outputs(path) -> dict:
     """outputs.jsonl -> {id: raw_output_string}."""
-    out = {}
-    for line in Path(path).read_text().splitlines():
-        line = line.strip()
-        if not line:
-            continue
-        rec = json.loads(line)
-        out[rec["id"]] = rec["output"]
-    return out
+    return {rec["id"]: rec["output"] for rec in load_jsonl(path)}
+
+
+# ---------------------------------------------------------------------------
+# Scorer CLI boilerplate (shared by score_triage / score_modules)
+# ---------------------------------------------------------------------------
+
+def scorer_args(description: str = ""):
+    """Build the argparser common to all scorer scripts.
+
+    Returns the parsed Namespace with .tasks, .outputs, .split, .out.
+    """
+    ap = argparse.ArgumentParser(description=description)
+    ap.add_argument("tasks")
+    ap.add_argument("outputs")
+    ap.add_argument("--split", default="all",
+                    help="train | heldout | kocheck | all (any split value, or 'all')")
+    ap.add_argument("--out")
+    return ap.parse_args()
+
+
+def load_and_filter(args):
+    """Load tasks + outputs from parsed scorer args and apply split filter.
+
+    Returns (tasks, outputs).
+    """
+    tasks = load_tasks(args.tasks)
+    outputs = load_outputs(args.outputs)
+    if args.split != "all":
+        tasks = [t for t in tasks if t["split"] == args.split]
+    return tasks, outputs
+
+
+# ---------------------------------------------------------------------------
+# Result output / averaging
+# ---------------------------------------------------------------------------
+
+def write_result(data, out_path=None) -> str:
+    """Serialize *data* as indented JSON, print it, and optionally write to *out_path*."""
+    text = json.dumps(data, indent=2)
+    if out_path:
+        Path(out_path).write_text(text)
+    print(text)
+    return text
+
+
+def avg(values, decimals=4):
+    """Safe mean rounded to *decimals*; returns None for empty input."""
+    return round(sum(values) / len(values), decimals) if values else None
 
 
 def prf(expected: set, predicted: set):
