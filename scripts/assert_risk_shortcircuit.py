@@ -32,7 +32,14 @@ def main():
     ap.add_argument("generator")
     ap.add_argument("--out")
     args = ap.parse_args()
-    text = open(args.generator).read()
+    gen_path = args.generator
+    try:
+        with open(gen_path) as f:
+            text = f.read()
+    except FileNotFoundError:
+        print(json.dumps({"generator": gen_path, "passed": False,
+                          "error": f"file not found: {gen_path}"}, indent=2))
+        sys.exit(1)
 
     checks = []
 

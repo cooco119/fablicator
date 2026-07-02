@@ -146,22 +146,52 @@ def detect_lang(output: str) -> str:
 
 
 def load_tasks(path) -> list:
+    """Load tasks from a JSONL file.
+
+    Each non-empty line must be valid JSON with at least an ``id`` key.
+    Raises with file path and line number on malformed input so the caller
+    can locate the problem instead of seeing a bare JSONDecodeError.
+    """
+    p = Path(path)
+    if not p.exists():
+        raise FileNotFoundError(f"Tasks file not found: {p}")
     tasks = []
-    for line in Path(path).read_text().splitlines():
+    for lineno, line in enumerate(p.read_text().splitlines(), 1):
         line = line.strip()
-        if line:
-            tasks.append(json.loads(line))
+        if not line:
+            continue
+        try:
+            rec = json.loads(line)
+        except json.JSONDecodeError as exc:
+            raise ValueError(f"{p}:{lineno}: invalid JSON: {exc}") from exc
+        if "id" not in rec:
+            raise ValueError(f"{p}:{lineno}: record missing required 'id' key")
+        tasks.append(rec)
     return tasks
 
 
 def load_outputs(path) -> dict:
-    """outputs.jsonl -> {id: raw_output_string}."""
+    """outputs.jsonl -> {id: raw_output_string}.
+
+    Raises with file path and line number on malformed records so the caller
+    sees which line is broken.
+    """
+    p = Path(path)
+    if not p.exists():
+        raise FileNotFoundError(f"Outputs file not found: {p}")
     out = {}
-    for line in Path(path).read_text().splitlines():
+    for lineno, line in enumerate(p.read_text().splitlines(), 1):
         line = line.strip()
         if not line:
             continue
-        rec = json.loads(line)
+        try:
+            rec = json.loads(line)
+        except json.JSONDecodeError as exc:
+            raise ValueError(f"{p}:{lineno}: invalid JSON: {exc}") from exc
+        if "id" not in rec:
+            raise ValueError(f"{p}:{lineno}: record missing required 'id' key")
+        if "output" not in rec:
+            raise ValueError(f"{p}:{lineno}: record {rec['id']!r} missing required 'output' key")
         out[rec["id"]] = rec["output"]
     return out
 
