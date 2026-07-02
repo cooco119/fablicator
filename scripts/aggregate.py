@@ -14,6 +14,7 @@ Usage: aggregate.py --triage triage.json --modules modules.json --judge judge.js
 """
 import argparse
 import json
+import sys
 from pathlib import Path
 
 DIMS = ["intent_captured", "dod_observable", "safeguards_correct", "no_padding"]
@@ -23,10 +24,21 @@ def load_judge(path):
     rows = []
     if not path or not Path(path).exists():
         return rows
-    for line in Path(path).read_text().splitlines():
+    p = Path(path)
+    for lineno, line in enumerate(p.read_text().splitlines(), 1):
         line = line.strip()
-        if line:
-            rows.append(json.loads(line))
+        if not line:
+            continue
+        try:
+            rec = json.loads(line)
+        except json.JSONDecodeError as exc:
+            print(f"WARNING: {p}:{lineno}: skipping malformed judge record: {exc}",
+                  file=sys.stderr)
+            continue
+        if "error" in rec:
+            print(f"WARNING: judge record {rec.get('id', '?')!r} contains an error: "
+                  f"{rec['error']}", file=sys.stderr)
+        rows.append(rec)
     return rows
 
 
@@ -40,8 +52,30 @@ def main():
     ap.add_argument("--out")
     args = ap.parse_args()
 
-    triage = json.loads(Path(args.triage).read_text())
-    modules = json.loads(Path(args.modules).read_text())
+    triage_path = Path(args.triage)
+    modules_path = Path(args.modules)
+    if not triage_path.exists():
+        raise SystemExit(f"Triage file not found: {triage_path}")
+    if not modules_path.exists():
+        raise SystemExit(f"Modules file not found: {modules_path}")
+    try:
+        triage = json.loads(triage_path.read_text())
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"Malformed JSON in triage file {triage_path}: {exc}")
+    try:
+        modules = json.loads(modules_path.read_text())
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"Malformed JSON in modules file {modules_path}: {exc}")
+
+    _TRIAGE_KEYS = {"accuracy", "fable_recall", "n", "per_task"}
+    missing_t = _TRIAGE_KEYS - triage.keys()
+    if missing_t:
+        raise SystemExit(f"Triage file missing required key(s): {missing_t}")
+    _MODULE_KEYS = {"macro_f1", "macro_precision", "macro_recall", "n_scored"}
+    missing_m = _MODULE_KEYS - modules.keys()
+    if missing_m:
+        raise SystemExit(f"Modules file missing required key(s): {missing_m}")
+
     judge = load_judge(args.judge)
 
     dim_means = {}
