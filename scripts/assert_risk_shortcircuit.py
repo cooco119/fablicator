@@ -32,7 +32,8 @@ def main():
     ap.add_argument("generator")
     ap.add_argument("--out")
     args = ap.parse_args()
-    text = open(args.generator).read()
+    with open(args.generator) as f:
+        text = f.read()
 
     checks = []
 
